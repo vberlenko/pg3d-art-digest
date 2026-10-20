@@ -69,13 +69,13 @@
     {
       "id": "3d",
       "title": "Загрузка 3D-команды",
-      "note": "3 Senior-художника (лид в отчёт не входит) — не single-resource направление, поэтому сначала агрегат, ниже разбивка по каждому.",
+      "note": "2 Senior-художника (лид в отчёт не входит) — не single-resource направление, поэтому сначала агрегат, ниже разбивка по каждому.",
       "rows": [
         {
           "id": "3d-team",
           "label": "3D — команда",
-          "person": "3 Senior",
-          "aggregateOf": ["3d-zhaparov", "3d-agafonov", "3d-zaginailo"],
+          "person": "2 Senior",
+          "aggregateOf": ["3d-zhaparov", "3d-agafonov"],
           "scale": 45
         },
         { "divider": true },
@@ -95,15 +95,6 @@
           "person": "Igor Agafonov",
           "shortName": "Агафонов",
           "jql": "project = PROD AND assignee = \"5f27c467fa591d0015d0466a\" AND status in (10088, 10181)",
-          "scale": 20
-        },
-        {
-          "id": "3d-zaginailo",
-          "sub": true,
-          "label": "Senior 3D",
-          "person": "Maksim Zaginailo",
-          "shortName": "Загинайло",
-          "jql": "project = PROD AND assignee = \"5d970a0636d2520dde7ef0bc\" AND status in (10088, 10181)",
           "scale": 20
         }
       ]
