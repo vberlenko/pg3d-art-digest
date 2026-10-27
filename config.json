@@ -8,6 +8,14 @@
     "channelName": "#dev_art_leads"
   },
   "timezone": "Asia/Yerevan",
+  "morning": {
+    "accountId": "5a27f24f95dac237f129b56f",
+    "channelId": "C0C9KK993GT",
+    "staleDays": 7,
+    "staleMax": 7,
+    "bulkThreshold": 20,
+    "excludeProjects": ["IN"]
+  },
   "staleDays": 60,
 
   "_comment_pages": "Картинки для Slack. Каждая страница = отдельный PNG, все уходят одним сообщением. hero/footnote — что ещё показать на странице.",

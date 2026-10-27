@@ -33,14 +33,14 @@ export function makeJira({ baseUrl, email, token }) {
     return r.count;
   }
 
-  /** All issues for a JQL with the given fields (paginates with nextPageToken). */
-  async function issues(jql, fields = ['summary']) {
+  /** All issues for a JQL with the given fields (paginates with nextPageToken). `expand`: e.g. 'changelog'. */
+  async function issues(jql, fields = ['summary'], { expand } = {}) {
     const out = [];
     let nextPageToken;
     do {
       const r = await call('/rest/api/3/search/jql', {
         method: 'POST',
-        body: { jql, fields, maxResults: 100, nextPageToken },
+        body: { jql, fields, maxResults: 100, nextPageToken, ...(expand ? { expand } : {}) },
       });
       out.push(...(r.issues || []));
       nextPageToken = r.nextPageToken;

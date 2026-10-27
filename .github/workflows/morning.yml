@@ -1,0 +1,37 @@
+name: PG3D Art morning Jira digest
+
+on:
+  schedule:
+    # Every weekday 10:00 Yerevan (UTC+4, no DST) = 06:00 UTC
+    - cron: '0 6 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build only, do not post to Slack'
+        type: boolean
+        default: false
+
+concurrency:
+  group: pg3d-art-morning
+  cancel-in-progress: false
+
+jobs:
+  morning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Plain fetch only: no npm install, no browsers
+      - name: Build and post morning digest
+        env:
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          # Optional override for a test channel: Settings -> Secrets and variables -> Actions -> Variables -> MORNING_CHANNEL_ID
+          MORNING_CHANNEL_ID: ${{ vars.MORNING_CHANNEL_ID }}
+        run: node src/morning.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
