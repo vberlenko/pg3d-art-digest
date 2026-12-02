@@ -1,9 +1,8 @@
 name: PG3D Art digest
 
 on:
-  schedule:
-    # Every weekday 18:00 Yerevan (UTC+4, no DST) = 14:00 UTC
-    - cron: '0 14 * * 1-5'
+  # Schedule disabled 2026-12-02: no more evening posts to #dev_art_leads.
+  # To restore: add back  schedule: - cron: '0 14 * * 1-5'  (18:00 Yerevan, weekdays).
   workflow_dispatch:
     inputs:
       dry_run:
